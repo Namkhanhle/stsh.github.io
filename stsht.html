@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* ------------------------------------------- */
+/* CHẾ ĐỘ XEM DI ĐỘNG (Mặc định: 0px đến 771px) */
+/* Bố cục 1 cột dọc (div ngang 100%) */
+/* ------------------------------------------- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+.container {
+    display: block; /* Đảm bảo xếp chồng theo mặc định */
+}
+
+.box {
+    /* Đảm bảo div chiếm hết chiều rộng trên di động */
+    width: 100%; 
+    margin-bottom: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+.box img {
+    /* Hình ảnh trên di động có thể có chiều cao tự động, chiều rộng 100% */
+    width: 100%;
+    height: auto;
+}
+
+/* ----------------------------------------------------- */
+/* TRUY VẤN PHƯƠNG TIỆN #1: CHẾ ĐỘ XEM MÁY TÍNH BẢNG (>= 772px) */
+/* Bố cục: 2 div ngang (45% chiều rộng), hình ảnh không quá 30% chiều cao khung nhìn */
+/* ----------------------------------------------------- */
+@media screen and (min-width: 772px) {
+    .container {
+        /* Chuyển container thành Flex container để căn chỉnh các box theo chiều ngang */
+        display: flex;
+        flex-wrap: wrap; /* Cho phép các box xuống dòng nếu cần */
+        justify-content: space-between; /* Đặt khoảng cách giữa các box */
+        gap: 20px; /* Thêm khoảng cách giữa các phần tử */
+    }
+
+    .box {
+        /* Thay đổi chiều rộng cho 2 cột ngang */
+        width: 45%; 
+        /* Cần phải đặt lại margin để flexbox hoạt động tốt */
+        margin-bottom: 0; 
+    }
+
+    .box img {
+        /* Hình ảnh không quá 30% chiều cao của khung nhìn */
+        max-height: 30vh; 
+        width: auto; /* Điều chỉnh chiều rộng theo tỷ lệ của chiều cao */
+    }
+}
+
+/* ----------------------------------------------------- */
+/* TRUY VẤN PHƯƠNG TIỆN #2: CHẾ ĐỘ XEM MÀN HÌNH LỚN (>= 998px) */
+/* Bố cục: 3 div ngang (30% chiều rộng) */
+/* ----------------------------------------------------- */
+@media screen and (min-width: 998px) {
+    .box {
+        /* Thay đổi chiều rộng cho 3 cột ngang */
+        width: 30%; 
+    }
+}
+    </style>
+</head>
+<body>
+    <h1>Trang Web Responsive</h1>
+    <p>Kéo giãn cửa sổ trình duyệt để xem bố cục thay đổi từ 1 cột (Di động) sang 2 cột (Máy tính bảng), và sau đó là 3 cột (Màn hình lớn).</p>
+    
+    <section class="container">
+        <div class="box">
+            <h2>Hộp 1 - Di động: 100% | Tablet: 45% | Lớn: 30%</h2>
+            <p>Đây là nội dung cho cột đầu tiên.</p>
+            <img src="https://placehold.co/400x300/81C784/ffffff?text=Hinh+1" alt="Hình ảnh 1">
+        </div>
+
+        <div class="box">
+            <h2>Hộp 2 - Chế độ xem 2 cột ở 772px</h2>
+            <p>Đây là nội dung cho cột thứ hai.</p>
+            <img src="https://placehold.co/400x300/4CAF50/ffffff?text=Hinh+2" alt="Hình ảnh 2">
+        </div>
+
+        <div class="box">
+            <h2>Hộp 3 - Chế độ xem 3 cột ở 998px</h2>
+            <p>Đây là nội dung cho cột thứ ba.</p>
+            <img src="https://placehold.co/400x300/388E3C/ffffff?text=Hinh+3" alt="Hình ảnh 3">
+        </div>
+    </section>
+</body>
+</html>
